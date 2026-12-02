@@ -6,19 +6,49 @@
   <title>Cuestionario</title>
   <style>
     body { font-family: Arial, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
-    label { display: block; margin: 10px 0; }
-    textarea { width: 100%; height: 90px; margin-top: 6px; padding: 8px; }
+    .campo { margin-bottom: 14px; }
+    .campo > label { display: block; font-weight: bold; margin-bottom: 4px; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%; box-sizing: border-box; padding: 8px;
+    }
+    textarea { height: 90px; }
+    .opcion { display: block; margin: 8px 0; }
     button { margin-top: 14px; padding: 10px 18px; cursor: pointer; }
   </style>
 </head>
 <body>
   <h2>Cuestionario</h2>
   <form id="form-cuestionario">
-    <label><input type="radio" name="acuerdo" value="Sí estoy de acuerdo" required> Sí estoy de acuerdo</label>
-    <label><input type="radio" name="acuerdo" value="No estoy de acuerdo"> No estoy de acuerdo</label>
+    <div class="campo">
+      <label for="nombre">Nombre de quien diligencia el formulario</label>
+      <input type="text" id="nombre" name="nombre" required>
+    </div>
 
-    <label for="motivo">Si no estás de acuerdo, escribe por qué o tu opción de respuesta:</label>
-    <textarea id="motivo" name="motivo" placeholder="Escribe aquí tu comentario o alternativa..."></textarea>
+    <div class="campo">
+      <label for="cargo">Cargo de quien diligencia el formulario</label>
+      <input type="text" id="cargo" name="cargo" required>
+    </div>
+
+    <div class="campo">
+      <label for="correo">Correo electrónico de quien diligencia el formulario</label>
+      <input type="email" id="correo" name="correo" required>
+    </div>
+
+    <div class="campo">
+      <label for="institucion">Nombre de la institución</label>
+      <input type="text" id="institucion" name="institucion" required>
+    </div>
+
+    <div class="campo">
+      <label>Respuesta</label>
+      <label class="opcion"><input type="radio" name="acuerdo" value="Sí estoy de acuerdo" required> Sí estoy de acuerdo</label>
+      <label class="opcion"><input type="radio" name="acuerdo" value="No estoy de acuerdo"> No estoy de acuerdo</label>
+    </div>
+
+    <div class="campo">
+      <label for="motivo">Si no estás de acuerdo, escribe por qué o tu opción de respuesta:</label>
+      <textarea id="motivo" name="motivo" placeholder="Escribe aquí tu comentario o alternativa..."></textarea>
+    </div>
 
     <button type="submit">Enviar respuesta</button>
   </form>
@@ -34,6 +64,10 @@
       estado.textContent = "Enviando...";
 
       const datos = {
+        nombre: form.nombre.value.trim(),
+        cargo: form.cargo.value.trim(),
+        correo: form.correo.value.trim(),
+        institucion: form.institucion.value.trim(),
         acuerdo: form.acuerdo.value,
         motivo: form.motivo.value.trim()
       };
